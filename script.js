@@ -1,116 +1,75 @@
-"use strict";
+(() => {
+  'use strict';
+  document.documentElement.classList.add('js');
 
-document.addEventListener("DOMContentLoaded", () => {
-  const menuToggle = document.querySelector(".menu-toggle");
-  const navigation = document.querySelector(".main-nav");
-  const navigationLinks = document.querySelectorAll(
-    '.main-nav a[href^="#"]'
-  );
-  const revealElements = document.querySelectorAll(".reveal");
-  const pageSections = document.querySelectorAll("main section[id]");
-  const currentYear = document.querySelector("#current-year");
+  const year = document.getElementById('current-year');
+  if (year) year.textContent = new Date().getFullYear();
 
-  /**
-   * Close the mobile navigation.
-   */
-  const closeMenu = () => {
-    menuToggle?.classList.remove("active");
-    navigation?.classList.remove("open");
-    document.body.classList.remove("menu-open");
-    menuToggle?.setAttribute("aria-expanded", "false");
+  const menuButton = document.querySelector('.menu-toggle');
+  const navigation = document.getElementById('navigation');
+  const mobileViewport = window.matchMedia('(max-width: 640px)');
+  const setMenu = (open, returnFocus = false) => {
+    menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.querySelector('.menu-label').textContent = open ? 'Close' : 'Menu';
+    navigation.classList.toggle('is-open', open);
+    if (returnFocus) menuButton.focus();
   };
-
-  /**
-   * Open or close the mobile navigation.
-   */
-  menuToggle?.addEventListener("click", () => {
-    if (!navigation) {
-      return;
-    }
-
-    const isOpen = navigation.classList.toggle("open");
-
-    menuToggle.classList.toggle("active", isOpen);
-    document.body.classList.toggle("menu-open", isOpen);
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
+  navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('click', event => {
+    if (!event.target.closest('.site-header')) setMenu(false);
   });
-
-  navigationLinks.forEach((link) => {
-    link.addEventListener("click", closeMenu);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') setMenu(false, true);
   });
+  mobileViewport.addEventListener('change', () => setMenu(false));
 
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 900) {
-      closeMenu();
-    }
-  });
-
-  /**
-   * Reveal sections and cards as the user scrolls.
-   */
-  if ("IntersectionObserver" in window) {
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) {
-            return;
-          }
-
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        });
-      },
-      {
-        threshold: 0.1,
-        rootMargin: "0px 0px -45px 0px"
-      }
-    );
-
-    revealElements.forEach((element) => {
-      revealObserver.observe(element);
+  // Images remain ordinary links when JavaScript or <dialog> is unavailable.
+  const dialog = document.querySelector('.preview-dialog');
+  if (dialog && typeof dialog.showModal === 'function') {
+    const previewImage = document.getElementById('preview-image');
+    const previewTitle = document.getElementById('preview-title');
+    const previewTool = document.getElementById('preview-tool');
+    const originalLink = document.getElementById('preview-original');
+    let opener = null;
+    document.querySelectorAll('.dashboard-preview').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        opener = link;
+        previewImage.src = link.getAttribute('href');
+        previewImage.alt = link.querySelector('img').alt;
+        previewTitle.textContent = link.dataset.title;
+        previewTool.textContent = `${link.dataset.tool} · Dashboard preview`;
+        originalLink.href = link.getAttribute('href');
+        dialog.showModal();
+        document.body.classList.add('dialog-open');
+      });
     });
-  } else {
-    revealElements.forEach((element) => {
-      element.classList.add("visible");
+    dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+      const rect = dialog.getBoundingClientRect();
+      if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      document.body.classList.remove('dialog-open');
+      if (opener) opener.focus({ preventScroll: true });
     });
   }
 
-  /**
-   * Highlight the navigation link for the section currently in view.
-   */
-  if ("IntersectionObserver" in window) {
-    const sectionObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) {
-            return;
-          }
-
-          const sectionId = entry.target.getAttribute("id");
-
-          navigationLinks.forEach((link) => {
-            link.classList.toggle(
-              "active",
-              link.getAttribute("href") === `#${sectionId}`
-            );
+  // Keep the navigation's current-section cue in sync with scrolling.
+  if ('IntersectionObserver' in window) {
+    const links = [...navigation.querySelectorAll('a[href^="#"]')];
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          links.forEach(link => {
+            if (link.hash === `#${entry.target.id}`) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
           });
-        });
-      },
-      {
-        threshold: 0.25,
-        rootMargin: "-15% 0px -55% 0px"
-      }
-    );
-
-    pageSections.forEach((section) => {
-      sectionObserver.observe(section);
-    });
+        }
+      });
+    }, { rootMargin: '-15% 0px -65% 0px', threshold: 0 });
+    document.querySelectorAll('main > section[id]').forEach(section => observer.observe(section));
   }
-
-  /**
-   * Automatically maintain the footer copyright year.
-   */
-  if (currentYear) {
-    currentYear.textContent = String(new Date().getFullYear());
-  }
-});
+})();
