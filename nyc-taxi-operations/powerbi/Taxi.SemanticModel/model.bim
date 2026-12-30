@@ -51,7 +51,7 @@
             "mode": "import",
             "source": {
               "type": "m",
-              "expression": "let Source = Csv.Document(Web.Contents(\"https://raw.githubusercontent.com/LandonPillz/Portfolio/main/nyc-taxi-operations/data/marts/fact_daily_zone.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Headers = Table.PromoteHeaders(Source), Typed = Table.TransformColumnTypes(Headers,{{\"pickup_date\", type date},{\"zone_id\", Int64.Type},{\"trips\", Int64.Type},{\"fare_amount\", type number},{\"occupied_minutes\", type number},{\"distance_miles\", type number}},\"en-US\") in Typed"
+              "expression": "let Source = Csv.Document(Web.Contents(\"https://raw.githubusercontent.com/LandonPillz/nyc-taxi-operations/main/data/marts/fact_daily_zone.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Headers = Table.PromoteHeaders(Source), Typed = Table.TransformColumnTypes(Headers,{{\"pickup_date\", type date},{\"zone_id\", Int64.Type},{\"trips\", Int64.Type},{\"fare_amount\", type number},{\"occupied_minutes\", type number},{\"distance_miles\", type number}},\"en-US\") in Typed"
             }
           }
         ],
@@ -129,7 +129,7 @@
             "mode": "import",
             "source": {
               "type": "m",
-              "expression": "let Source = Csv.Document(Web.Contents(\"https://raw.githubusercontent.com/LandonPillz/Portfolio/main/nyc-taxi-operations/data/marts/dim_date.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Headers = Table.PromoteHeaders(Source), Typed = Table.TransformColumnTypes(Headers,{{\"pickup_date\", type date},{\"source_month\", type text},{\"weekday_name\", type text},{\"weekday_id\", Int64.Type},{\"day_type\", type text}},\"en-US\") in Typed"
+              "expression": "let Source = Csv.Document(Web.Contents(\"https://raw.githubusercontent.com/LandonPillz/nyc-taxi-operations/main/data/marts/dim_date.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Headers = Table.PromoteHeaders(Source), Typed = Table.TransformColumnTypes(Headers,{{\"pickup_date\", type date},{\"source_month\", type text},{\"weekday_name\", type text},{\"weekday_id\", Int64.Type},{\"day_type\", type text}},\"en-US\") in Typed"
             }
           }
         ]
@@ -162,7 +162,7 @@
             "mode": "import",
             "source": {
               "type": "m",
-              "expression": "let Source = Csv.Document(Web.Contents(\"https://raw.githubusercontent.com/LandonPillz/Portfolio/main/nyc-taxi-operations/data/marts/dim_zone.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Headers = Table.PromoteHeaders(Source), Typed = Table.TransformColumnTypes(Headers,{{\"zone_id\", Int64.Type},{\"zone\", type text},{\"borough\", type text}},\"en-US\") in Typed"
+              "expression": "let Source = Csv.Document(Web.Contents(\"https://raw.githubusercontent.com/LandonPillz/nyc-taxi-operations/main/data/marts/dim_zone.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Headers = Table.PromoteHeaders(Source), Typed = Table.TransformColumnTypes(Headers,{{\"zone_id\", Int64.Type},{\"zone\", type text},{\"borough\", type text}},\"en-US\") in Typed"
             }
           }
         ]
