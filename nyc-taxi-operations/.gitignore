@@ -1,0 +1,7 @@
+data/raw/
+*.duckdb*
+*.rules
+__pycache__/
+.venv/
+**/.pbi/
+

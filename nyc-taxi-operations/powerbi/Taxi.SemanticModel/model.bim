@@ -1,0 +1,188 @@
+{
+  "name": "Taxi",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "Trips",
+        "columns": [
+          {
+            "name": "pickup_date",
+            "dataType": "dateTime",
+            "sourceColumn": "pickup_date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "zone_id",
+            "dataType": "int64",
+            "sourceColumn": "zone_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "trips",
+            "dataType": "int64",
+            "sourceColumn": "trips",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fare_amount",
+            "dataType": "double",
+            "sourceColumn": "fare_amount",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "occupied_minutes",
+            "dataType": "double",
+            "sourceColumn": "occupied_minutes",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "distance_miles",
+            "dataType": "double",
+            "sourceColumn": "distance_miles",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Trips",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let Source = Csv.Document(Web.Contents(\"https://raw.githubusercontent.com/LandonPillz/Portfolio/main/nyc-taxi-operations/data/marts/fact_daily_zone.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Headers = Table.PromoteHeaders(Source), Typed = Table.TransformColumnTypes(Headers,{{\"pickup_date\", type date},{\"zone_id\", Int64.Type},{\"trips\", Int64.Type},{\"fare_amount\", type number},{\"occupied_minutes\", type number},{\"distance_miles\", type number}},\"en-US\") in Typed"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Eligible trips",
+            "expression": "SUM('Trips'[trips])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Base fares",
+            "expression": "SUM('Trips'[fare_amount])",
+            "formatString": "$#,0"
+          },
+          {
+            "name": "Fare per trip",
+            "expression": "DIVIDE([Base fares],[Eligible trips])",
+            "formatString": "$0.00"
+          },
+          {
+            "name": "Fare per occupied hour",
+            "expression": "DIVIDE(60*[Base fares],SUM('Trips'[occupied_minutes]))",
+            "formatString": "$0.00"
+          },
+          {
+            "name": "Minutes per trip",
+            "expression": "DIVIDE(SUM('Trips'[occupied_minutes]),[Eligible trips])",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Airport share",
+            "expression": "DIVIDE(CALCULATE([Eligible trips],KEEPFILTERS('Zones'[zone_id] IN {132,138})),[Eligible trips])",
+            "formatString": "0.0%"
+          }
+        ]
+      },
+      {
+        "name": "Calendar",
+        "columns": [
+          {
+            "name": "pickup_date",
+            "dataType": "dateTime",
+            "sourceColumn": "pickup_date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_month",
+            "dataType": "string",
+            "sourceColumn": "source_month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "weekday_name",
+            "dataType": "string",
+            "sourceColumn": "weekday_name",
+            "summarizeBy": "none",
+            "sortByColumn": "weekday_id"
+          },
+          {
+            "name": "weekday_id",
+            "dataType": "int64",
+            "sourceColumn": "weekday_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "day_type",
+            "dataType": "string",
+            "sourceColumn": "day_type",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Calendar",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let Source = Csv.Document(Web.Contents(\"https://raw.githubusercontent.com/LandonPillz/Portfolio/main/nyc-taxi-operations/data/marts/dim_date.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Headers = Table.PromoteHeaders(Source), Typed = Table.TransformColumnTypes(Headers,{{\"pickup_date\", type date},{\"source_month\", type text},{\"weekday_name\", type text},{\"weekday_id\", Int64.Type},{\"day_type\", type text}},\"en-US\") in Typed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Zones",
+        "columns": [
+          {
+            "name": "zone_id",
+            "dataType": "int64",
+            "sourceColumn": "zone_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "zone",
+            "dataType": "string",
+            "sourceColumn": "zone",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "borough",
+            "dataType": "string",
+            "sourceColumn": "borough",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Zones",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let Source = Csv.Document(Web.Contents(\"https://raw.githubusercontent.com/LandonPillz/Portfolio/main/nyc-taxi-operations/data/marts/dim_zone.csv\"),[Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), Headers = Table.PromoteHeaders(Source), Typed = Table.TransformColumnTypes(Headers,{{\"zone_id\", Int64.Type},{\"zone\", type text},{\"borough\", type text}},\"en-US\") in Typed"
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "717a2516-52f7-418d-814b-40c27bae668c",
+        "fromTable": "Trips",
+        "fromColumn": "pickup_date",
+        "toTable": "Calendar",
+        "toColumn": "pickup_date"
+      },
+      {
+        "name": "991c2b36-1e61-4421-9d82-6630f6162030",
+        "fromTable": "Trips",
+        "fromColumn": "zone_id",
+        "toTable": "Zones",
+        "toColumn": "zone_id"
+      }
+    ]
+  }
+}

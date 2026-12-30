@@ -1,0 +1,109 @@
+source_month,eligibility,records
+2025-01,02 Outside source month,22
+2025-01,03 Non-paid or unknown payment,100255
+2025-01,04 Unknown or outside zone,26943
+2025-01,05 Duration outside 1–180 min,26582
+2025-01,"06 Distance outside (0,100] mi",62605
+2025-01,07 Implied speed above 80 mph,166
+2025-01,"08 Fare outside (0,500] USD",87257
+2025-01,09 Inconsistent total charge,14
+2025-01,Eligible,3171382
+2025-02,02 Outside source month,31
+2025-02,03 Non-paid or unknown payment,94950
+2025-02,04 Unknown or outside zone,23671
+2025-02,05 Duration outside 1–180 min,27913
+2025-02,"06 Distance outside (0,100] mi",73954
+2025-02,07 Implied speed above 80 mph,171
+2025-02,"08 Fare outside (0,500] USD",126960
+2025-02,09 Inconsistent total charge,16
+2025-02,Eligible,3229877
+2025-03,02 Outside source month,33
+2025-03,03 Non-paid or unknown payment,118581
+2025-03,04 Unknown or outside zone,26723
+2025-03,05 Duration outside 1–180 min,50231
+2025-03,"06 Distance outside (0,100] mi",72257
+2025-03,07 Implied speed above 80 mph,187
+2025-03,"08 Fare outside (0,500] USD",143628
+2025-03,09 Inconsistent total charge,16
+2025-03,Eligible,3733601
+2025-04,02 Outside source month,7
+2025-04,03 Non-paid or unknown payment,125257
+2025-04,04 Unknown or outside zone,27267
+2025-04,05 Duration outside 1–180 min,62904
+2025-04,"06 Distance outside (0,100] mi",59347
+2025-04,07 Implied speed above 80 mph,122
+2025-04,"08 Fare outside (0,500] USD",120576
+2025-04,09 Inconsistent total charge,14
+2025-04,Eligible,3575059
+2025-05,02 Outside source month,24
+2025-05,03 Non-paid or unknown payment,134975
+2025-05,04 Unknown or outside zone,32542
+2025-05,05 Duration outside 1–180 min,95648
+2025-05,"06 Distance outside (0,100] mi",104610
+2025-05,07 Implied speed above 80 mph,172
+2025-05,"08 Fare outside (0,500] USD",238409
+2025-05,09 Inconsistent total charge,7
+2025-05,Eligible,3985458
+2025-06,02 Outside source month,20
+2025-06,03 Non-paid or unknown payment,128087
+2025-06,04 Unknown or outside zone,30890
+2025-06,05 Duration outside 1–180 min,98966
+2025-06,"06 Distance outside (0,100] mi",98869
+2025-06,07 Implied speed above 80 mph,209
+2025-06,"08 Fare outside (0,500] USD",197986
+2025-06,09 Inconsistent total charge,63
+2025-06,Eligible,3767870
+2025-07,02 Outside source month,7
+2025-07,03 Non-paid or unknown payment,132564
+2025-07,04 Unknown or outside zone,29426
+2025-07,05 Duration outside 1–180 min,85150
+2025-07,"06 Distance outside (0,100] mi",88980
+2025-07,07 Implied speed above 80 mph,170
+2025-07,"08 Fare outside (0,500] USD",169185
+2025-07,09 Inconsistent total charge,56
+2025-07,Eligible,3393425
+2025-08,02 Outside source month,17
+2025-08,03 Non-paid or unknown payment,134441
+2025-08,04 Unknown or outside zone,29531
+2025-08,05 Duration outside 1–180 min,78251
+2025-08,"06 Distance outside (0,100] mi",69242
+2025-08,07 Implied speed above 80 mph,245
+2025-08,"08 Fare outside (0,500] USD",184113
+2025-08,09 Inconsistent total charge,24
+2025-08,Eligible,3078227
+2025-09,02 Outside source month,7
+2025-09,03 Non-paid or unknown payment,135446
+2025-09,04 Unknown or outside zone,29984
+2025-09,05 Duration outside 1–180 min,90266
+2025-09,"06 Distance outside (0,100] mi",87162
+2025-09,07 Implied speed above 80 mph,383
+2025-09,"08 Fare outside (0,500] USD",174154
+2025-09,09 Inconsistent total charge,15
+2025-09,Eligible,3733598
+2025-10,02 Outside source month,13
+2025-10,03 Non-paid or unknown payment,119995
+2025-10,04 Unknown or outside zone,31675
+2025-10,05 Duration outside 1–180 min,102915
+2025-10,"06 Distance outside (0,100] mi",88090
+2025-10,07 Implied speed above 80 mph,430
+2025-10,"08 Fare outside (0,500] USD",241726
+2025-10,09 Inconsistent total charge,38
+2025-10,Eligible,3843817
+2025-11,02 Outside source month,24
+2025-11,03 Non-paid or unknown payment,88077
+2025-11,04 Unknown or outside zone,29647
+2025-11,05 Duration outside 1–180 min,94780
+2025-11,"06 Distance outside (0,100] mi",76574
+2025-11,07 Implied speed above 80 mph,444
+2025-11,"08 Fare outside (0,500] USD",330548
+2025-11,09 Inconsistent total charge,42
+2025-11,Eligible,3561308
+2025-12,02 Outside source month,9
+2025-12,03 Non-paid or unknown payment,89733
+2025-12,04 Unknown or outside zone,30754
+2025-12,05 Duration outside 1–180 min,93444
+2025-12,"06 Distance outside (0,100] mi",116909
+2025-12,07 Implied speed above 80 mph,479
+2025-12,"08 Fare outside (0,500] USD",10721
+2025-12,09 Inconsistent total charge,7999
+2025-12,Eligible,3954958

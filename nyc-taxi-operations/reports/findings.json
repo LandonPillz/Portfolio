@@ -1,0 +1,91 @@
+{
+  "period": "January\u2013December 2025",
+  "raw_records": 48722602,
+  "eligible_trips": 43028580,
+  "retention_rate": 0.8831338687535613,
+  "metered_fares_usd": 843216635.2099997,
+  "fare_per_trip": 19.5966642452528,
+  "fare_per_occupied_hour": 68.49439310602247,
+  "minutes_per_trip": 17.16636649214699,
+  "top_10_zone_share": 0.34869256666150733,
+  "airport_trip_share": 0.06603201871872137,
+  "airport_fare_share": 0.18307892109072715,
+  "peak_hour": 18,
+  "peak_hour_share": 0.06735660344821977,
+  "busiest_month": "2025-05",
+  "relaxed_rule_additional_trips": 36513,
+  "segment_comparison": {
+    "airport_minus_other_fare_per_occupied_hour": 17.72175741878064,
+    "bootstrap_95_interval": [
+      16.244296371693117,
+      19.183208634061796
+    ],
+    "method": "2,000 paired circular seven-day block resamples; seed 42",
+    "interpretation": "Descriptive stability over the observed year; not a causal effect or a profit estimate"
+  },
+  "forecast": {
+    "target": "Eligible daily yellow-taxi trips, citywide",
+    "horizon": "One day ahead; observed prior-day outcomes available",
+    "training": "Expanding history starting January 2025; first 28 days create lags",
+    "model_selection": "September 2025 WAPE; fixed before the October\u2013December test",
+    "refit": "Every seven forecast dates using only earlier observed outcomes",
+    "selected_model": "Ridge",
+    "validation": {
+      "Seasonal naive": {
+        "mae": 11889.5,
+        "wape": 0.0955338523322543,
+        "rmse": 15137.25201503452,
+        "bias_pct": -0.05682963189930999
+      },
+      "Weekday average": {
+        "mae": 17862.308333333334,
+        "wape": 0.14352623126539066,
+        "rmse": 20530.943750886934,
+        "bias_pct": -0.13744844785110769
+      },
+      "Ridge": {
+        "mae": 7539.7778190294675,
+        "wape": 0.060583205414960054,
+        "rmse": 9297.87402920763,
+        "bias_pct": -0.047930100321147716
+      },
+      "Gradient boosting": {
+        "mae": 9388.21148388333,
+        "wape": 0.07543563729049027,
+        "rmse": 11461.819390663393,
+        "bias_pct": -0.04117011245556924
+      }
+    },
+    "test": {
+      "Seasonal naive": {
+        "mae": 17227.934782608696,
+        "wape": 0.13952098765475568,
+        "rmse": 26693.247079592507,
+        "bias_pct": 0.026234491420529235
+      },
+      "Weekday average": {
+        "mae": 15960.285326086956,
+        "wape": 0.1292548874862974,
+        "rmse": 22871.31169058063,
+        "bias_pct": 0.016387138192564262
+      },
+      "Ridge": {
+        "mae": 8114.965724293851,
+        "wape": 0.0657193126700777,
+        "rmse": 11766.861739803566,
+        "bias_pct": 0.0072828145519678875
+      },
+      "Gradient boosting": {
+        "mae": 9694.340208340622,
+        "wape": 0.07850992806719258,
+        "rmse": 13329.451941125522,
+        "bias_pct": 0.004198429251210188
+      }
+    },
+    "test_days": 92,
+    "interval_nominal_coverage": 0.8,
+    "interval_actual_coverage": 0.8043478260869565,
+    "interval_radius_trips": 11318.39400754706,
+    "selected_vs_naive_wape_improvement": 0.5289646828425558
+  }
+}

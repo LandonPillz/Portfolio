@@ -1,0 +1,53 @@
+{
+  "raw_records": 48722602,
+  "eligible_trips": 43028580,
+  "excluded_records": 5694022,
+  "retention_rate": 0.8831338687535613,
+  "checks": [
+    {
+      "name": "12 source months",
+      "passed": true,
+      "observed": 12
+    },
+    {
+      "name": "All calendar days present",
+      "passed": true,
+      "observed": 365
+    },
+    {
+      "name": "fact_daily_zone trip reconciliation",
+      "passed": true,
+      "observed": 43028580
+    },
+    {
+      "name": "fact_explorer trip reconciliation",
+      "passed": true,
+      "observed": 43028580
+    },
+    {
+      "name": "fact_zone_summary trip reconciliation",
+      "passed": true,
+      "observed": 43028580
+    },
+    {
+      "name": "fact_daily_segment trip reconciliation",
+      "passed": true,
+      "observed": 43028580
+    },
+    {
+      "name": "Raw disposition reconciliation",
+      "passed": true,
+      "observed": 48722602
+    },
+    {
+      "name": "Unique daily-zone grain",
+      "passed": true,
+      "observed": 0
+    },
+    {
+      "name": "Fact foreign keys resolve",
+      "passed": true,
+      "observed": 0
+    }
+  ]
+}
